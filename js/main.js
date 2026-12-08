@@ -311,11 +311,11 @@ function openFor(id, at) {
   if (id === 'profile') {
     pBody.innerHTML = `<p class="kicker">Entrance · Profile</p><h2>Alberto Ferrari</h2><p class="role">Lead Technical Artist · London</p>
       <p>${esc(PROFILE_FULL)}</p>
-      <p class="links"><a href="https://www.linkedin.com/in/alberto-ferrari-vr/" target="_blank" rel="noopener">LinkedIn</a> <a href="cv.html">Plain-HTML CV</a></p>`;
+      <p class="links"><a href="https://www.linkedin.com/in/alberto-ferrari-vr/" target="_blank" rel="noopener">LinkedIn</a> <a href="cv.html">Plain-HTML CV</a> <a href="./Alberto_Ferrari_CV.pdf" download>Download PDF</a></p>`;
   } else if (id === 'portal') {
     pBody.innerHTML = `<p class="kicker">Next wing</p><h2>Shaders Lab</h2>
       <p>The next room of the museum. There, every exhibit is a GLSL shader you can read and edit live. This prototype only has the entrance hall: try editing the two exhibits on the side walls.</p>
-      <p class="links"><a href="cv.html">Plain-HTML CV</a></p>`;
+      <p class="links"><a href="cv.html">Plain-HTML CV</a> <a href="./Alberto_Ferrari_CV.pdf" download>Download PDF</a></p>`;
   } else {
     const e = live.find((x) => x.ex.id === id); const ex = e.ex;
     pBody.innerHTML = `<p class="kicker">Exhibit ${ex.no} · live GLSL</p><h2>${esc(ex.title)}</h2><p>${esc(ex.blurb)}</p>
