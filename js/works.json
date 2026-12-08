@@ -1,0 +1,265 @@
+[
+  {
+    "id": "ghostbusters",
+    "title": "Ghostbusters: Rise of the Ghost Lord",
+    "short": "GHOSTBUSTERS",
+    "studio": "nDreams",
+    "years": "May 2021 – Sep 2024",
+    "platform": "Meta Quest 2, PS VR2",
+    "role": "Technical Artist, then Senior Technical Artist",
+    "hero": true,
+    "motif": "pke",
+    "wallCaption": "ArtStation · PKE Meter",
+    "palette": { "fog": "#07140e", "wall": "#0c2a1c", "accent": "#6dffb0", "ink": "#e7fff3", "paper": "#d7ffe8" },
+    "bullets": [
+      "Led a team of 4 Technical Artists, with a focus on pipeline, optimisation and project health.",
+      "Defined and built the environment and equipment pipelines with the Art, Graphics and Engineering Leads: Maya to Unreal Engine, with Python and Editor Utility Blueprint tooling, and Houdini for environments.",
+      "Master materials in the Unreal Material Editor and HLSL, including SDF-based, shader-driven procedural UI for in-game equipment, the PKE Meter among them. Profiled on Quest 2 with RenderDoc and owned the PS5 / PS VR2 graphics upscale."
+    ],
+    "links": [
+      { "label": "ArtStation profile", "href": "https://www.artstation.com/albertoferrari" },
+      { "label": "Meta Quest page", "href": "https://www.oculus.com/experiences/quest/4746232908818706/" }
+    ],
+    "media": [
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-params-poster.webp", "src": "assets/works/ghostbusters/pke-params.webp", "alt": "PKE Meter material parameters beside the in-game meter", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-intro-poster.webp", "src": "assets/works/ghostbusters/pke-intro.webp", "alt": "Intro board: Ghostbusters PKE Meter shader based UI", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-dynamic-poster.webp", "src": "assets/works/ghostbusters/pke-dynamic.webp", "alt": "Dynamic procedural PKE elements: map, icons, waveform, fill bar and text", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-base-poster.webp", "src": "assets/works/ghostbusters/pke-base.webp", "alt": "Board: base system, textures and dynamic elements", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-alias-poster.webp", "src": "assets/works/ghostbusters/pke-alias.webp", "alt": "Board about line thickness and aliasing", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-alias-clip-poster.webp", "src": "assets/works/ghostbusters/pke-alias-clip.webp", "alt": "Clip still: line thickness versus screen coverage", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-depth-poster.webp", "src": "assets/works/ghostbusters/pke-depth.webp", "alt": "Board: depth effect and grunge", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-depth-clip-poster.webp", "src": "assets/works/ghostbusters/pke-depth-clip.webp", "alt": "Clip still: fake depth and screen grunge", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/pke-cover-poster.webp", "src": "assets/works/ghostbusters/pke-cover.webp", "alt": "ArtStation cover for the PKE Meter project", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/98X8GQ", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/health-params-poster.webp", "src": "assets/works/ghostbusters/health-params.webp", "alt": "Ghost HUD health bars, all material parameters", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/L4lPEK", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/health-board-poster.webp", "src": "assets/works/ghostbusters/health-board.webp", "alt": "Board: health bars material", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/L4lPEK", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/health-cover-poster.webp", "src": "assets/works/ghostbusters/health-cover.webp", "alt": "ArtStation cover for the health bars project", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/L4lPEK", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/proton-clip-poster.webp", "src": "assets/works/ghostbusters/proton-clip.webp", "alt": "Proton Wand in-game", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/RKeanD", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/proton-intro-poster.webp", "src": "assets/works/ghostbusters/proton-intro.webp", "alt": "Intro board: Proton Wand shader based UI", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/RKeanD", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/proton-ui-poster.webp", "src": "assets/works/ghostbusters/proton-ui.webp", "alt": "Proton Wand UI clip still", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/RKeanD", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/proton-tool-poster.webp", "src": "assets/works/ghostbusters/proton-tool.webp", "alt": "Board: Merge Tool", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/RKeanD", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/proton-maya-poster.webp", "src": "assets/works/ghostbusters/proton-maya.webp", "alt": "Maya Merge Tool clip still", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/RKeanD", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/ghostbusters/proton-cover-poster.webp", "src": "assets/works/ghostbusters/proton-cover.webp", "alt": "ArtStation cover for the Proton Wand and Merge Tool project", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/RKeanD", "hrefLabel": "View on ArtStation" },
+      { "kind": "youtube", "poster": "assets/works/ghostbusters/trailer-story-poster.webp", "src": "assets/works/ghostbusters/trailer-story.webp", "alt": "Official story trailer poster", "label": "Official trailer", "youtube": "_g-l0OBDrIY", "credit": "Official trailer · Meta VR / nDreams. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=_g-l0OBDrIY", "hrefLabel": "Watch on YouTube" }
+    ]
+  },
+  {
+    "id": "fracked",
+    "title": "Fracked",
+    "short": "FRACKED",
+    "studio": "nDreams",
+    "years": "May 2021 – Sep 2024",
+    "platform": "Port from PS4 to Meta Quest 2/3 and PS5",
+    "role": "Technical Artist, then Senior Technical Artist",
+    "hero": true,
+    "motif": "digits",
+    "wallCaption": "ArtStation · damage numbers",
+    "palette": { "fog": "#160612", "wall": "#2a0a22", "accent": "#ff4fa3", "ink": "#ffe6f4", "paper": "#ffd0ea" },
+    "bullets": [
+      "Led a team of 2 Technical Artists and planned the technical art work with the Art and Graphics Leads.",
+      "Re-architected the master shaders into a scalable material system, with fidelity stepping up from Quest 2 to Quest 3 and PS5. Profiled and optimised content for mobile VR.",
+      "Built the dynamic damage numbers VFX."
+    ],
+    "links": [
+      { "label": "ArtStation profile", "href": "https://www.artstation.com/albertoferrari" },
+      { "label": "Meta Quest page", "href": "https://www.meta.com/en-gb/experiences/fracked/8074885222534394/" }
+    ],
+    "media": [
+      { "kind": "image", "poster": "assets/works/fracked/damage-vr-poster.webp", "src": "assets/works/fracked/damage-vr.webp", "alt": "Dynamic damage numbers in a VR view", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/2BLY8v", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/fracked/damage-params-poster.webp", "src": "assets/works/fracked/damage-params.webp", "alt": "Damage-number material parameters and digit texture atlas", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/2BLY8v", "hrefLabel": "View on ArtStation" },
+      { "kind": "image", "poster": "assets/works/fracked/damage-cover-poster.webp", "src": "assets/works/fracked/damage-cover.webp", "alt": "ArtStation cover for the Fracked damage numbers project", "credit": "© Alberto Ferrari / nDreams, via ArtStation", "href": "https://www.artstation.com/artwork/2BLY8v", "hrefLabel": "View on ArtStation" },
+      { "kind": "youtube", "poster": "assets/works/fracked/trailer-quest-poster.webp", "src": "assets/works/fracked/trailer-quest.webp", "alt": "Official Meta Quest release trailer poster", "label": "Official trailer", "youtube": "WXHQNhx_Fms", "credit": "Official trailer · nDreams. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=WXHQNhx_Fms", "hrefLabel": "Watch on YouTube" }
+    ]
+  },
+  {
+    "id": "unannounced",
+    "title": "Unannounced project",
+    "short": "REDACTED",
+    "studio": "nDreams",
+    "years": "May 2021 – Sep 2024",
+    "platform": "Mobile VR · Quest",
+    "role": "Technical Artist, then Senior Technical Artist",
+    "hero": false,
+    "motif": "redacted",
+    "wallCaption": "No public media",
+    "palette": { "fog": "#140306", "wall": "#22080c", "accent": "#ff2d3a", "ink": "#ffd7d4", "paper": "#ffb8b4" },
+    "bullets": [
+      "Defined and built the enemies pipeline (Maya, Unreal Engine).",
+      "Baked Houdini destruction simulations to vertex animation textures (VAT) so destruction plays back as GPU vertex animation on mobile VR.",
+      "Profiled and optimised content for Quest."
+    ],
+    "links": [],
+    "media": []
+  },
+  {
+    "id": "woodoku",
+    "title": "Woodoku / Woodoku Blast",
+    "short": "WOODOKU",
+    "studio": "Tripledot Studios",
+    "years": "Sep 2024 – present",
+    "platform": "Mobile · Unity",
+    "role": "Lead Technical Artist (Associate Lead until Jan 2026)",
+    "hero": false,
+    "motif": "blocks",
+    "wallCaption": "Official trailer",
+    "palette": { "fog": "#1a1008", "wall": "#3a2410", "accent": "#ffb14a", "ink": "#fff1dc", "paper": "#ffe0b0" },
+    "bullets": [
+      "Own technical art direction on two live mobile games: Woodoku and Woodoku Blast.",
+      "Lead, mentor and onboarded a team of 3 Technical Artists, and guided one TA to deliver the full technical art for Bingo Association.",
+      "Write shaders in HLSL and Shader Graph, and profile and optimise for mobile with Arm Performance Studio."
+    ],
+    "links": [],
+    "media": [
+      { "kind": "youtube", "poster": "assets/works/woodoku/trailer-woodoku-poster.webp", "src": "assets/works/woodoku/trailer-woodoku.webp", "alt": "Official Woodoku store trailer poster", "label": "Official trailer", "youtube": "AWnjGR3thU0", "credit": "Official trailer · Tripledot Studios. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=AWnjGR3thU0", "hrefLabel": "Watch on YouTube" },
+      { "kind": "youtube", "poster": "assets/works/woodoku/trailer-blast-poster.webp", "src": "assets/works/woodoku/trailer-blast.webp", "alt": "Official Woodoku Blast store trailer poster", "label": "Official trailer", "youtube": "lvGREXLDlN4", "credit": "Official trailer · Tripledot Studios. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=lvGREXLDlN4", "hrefLabel": "Watch on YouTube" }
+    ]
+  },
+  {
+    "id": "heartofvegas",
+    "title": "Heart of Vegas",
+    "short": "HEART OF VEGAS",
+    "studio": "Product Madness",
+    "years": "Aug 2020 – Apr 2021",
+    "platform": "Mobile and web · Unity",
+    "role": "Technical Artist",
+    "hero": false,
+    "motif": "diamond",
+    "wallCaption": "Official trailer",
+    "palette": { "fog": "#1a0810", "wall": "#4a1024", "accent": "#ffd56a", "ink": "#fff6dd", "paper": "#ffe7a8" },
+    "bullets": [
+      "Shaders and asset optimisation on Heart of Vegas.",
+      "In-engine implementation, profiling and tools."
+    ],
+    "links": [],
+    "media": [
+      { "kind": "youtube", "poster": "assets/works/heartofvegas/trailer-play-poster.webp", "src": "assets/works/heartofvegas/trailer-play.webp", "alt": "Official Heart of Vegas trailer poster", "label": "Official trailer", "youtube": "1zXKvKywxK8", "credit": "Official trailer · Heart of Vegas. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=1zXKvKywxK8", "hrefLabel": "Watch on YouTube" },
+      { "kind": "youtube", "poster": "assets/works/heartofvegas/trailer-road-poster.webp", "src": "assets/works/heartofvegas/trailer-road.webp", "alt": "Official Heart of Vegas Road Trip trailer poster", "label": "Official trailer", "youtube": "Dhhi_dPHGcw", "credit": "Official trailer · Product Madness. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=Dhhi_dPHGcw", "hrefLabel": "Watch on YouTube" }
+    ]
+  },
+  {
+    "id": "alaloth",
+    "title": "Alaloth: Champions of The Four Kingdoms",
+    "short": "ALALOTH",
+    "studio": "Gamera Interactive",
+    "years": "Jun 2020 – Aug 2020",
+    "platform": "PC · Unity",
+    "role": "Technical Artist",
+    "hero": false,
+    "motif": "sword",
+    "wallCaption": "Official trailer",
+    "palette": { "fog": "#0c1016", "wall": "#1a2740", "accent": "#8eb6ff", "ink": "#e7eeff", "paper": "#d5e2ff" },
+    "bullets": [
+      "Built and delivered a custom in-engine test playground for skills, items, character builds and enemies."
+    ],
+    "links": [],
+    "media": [
+      { "kind": "youtube", "poster": "assets/works/alaloth/trailer-launch-poster.webp", "src": "assets/works/alaloth/trailer-launch.webp", "alt": "Official Alaloth 1.0 launch trailer poster", "label": "Official trailer", "youtube": "FBuMKw_ATa0", "credit": "Official trailer · Gamera Interactive. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=FBuMKw_ATa0", "hrefLabel": "Watch on YouTube" },
+      { "kind": "youtube", "poster": "assets/works/alaloth/trailer-e3-poster.webp", "src": "assets/works/alaloth/trailer-e3.webp", "alt": "Official Alaloth E3 story trailer poster", "label": "Official trailer", "youtube": "OLANDULpGi0", "credit": "Official trailer · Gamera Interactive. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=OLANDULpGi0", "hrefLabel": "Watch on YouTube" },
+      { "kind": "youtube", "poster": "assets/works/alaloth/trailer-teaser-poster.webp", "src": "assets/works/alaloth/trailer-teaser.webp", "alt": "Official Alaloth teaser trailer poster", "label": "Official trailer", "youtube": "Sw06HxRssqs", "credit": "Official trailer · Gamera Interactive. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=Sw06HxRssqs", "hrefLabel": "Watch on YouTube" },
+      { "kind": "youtube", "poster": "assets/works/alaloth/trailer-gamescom-poster.webp", "src": "assets/works/alaloth/trailer-gamescom.webp", "alt": "Gamescom 2020 gameplay trailer poster", "label": "Official trailer", "youtube": "YR8HxNUtlWY", "credit": "Official trailer · ALL iN! GAMES. Studio footage, not a personal capture.", "href": "https://www.youtube.com/watch?v=YR8HxNUtlWY", "hrefLabel": "Watch on YouTube" }
+    ]
+  },
+  {
+    "id": "holodeck",
+    "title": "Holodeck",
+    "short": "HOLODECK",
+    "studio": "BIGROCK",
+    "years": "Mar 2019 – Aug 2020",
+    "platform": "Oculus Quest",
+    "role": "Unity Developer & Technical Artist (R&D)",
+    "hero": false,
+    "motif": "headset",
+    "wallCaption": "Title card",
+    "palette": { "fog": "#041418", "wall": "#062c30", "accent": "#3de0ff", "ink": "#e5fbff", "paper": "#c8f6ff" },
+    "bullets": [
+      "Holodeck, a multiplayer shared-space VR education platform for Oculus Quest: VR interactions and UI, shaders and mobile optimisation."
+    ],
+    "links": [
+      { "label": "BIGROCK Holodeck", "href": "https://incredibile.bigrock.it/en/bigrockers/holodeck/" }
+    ],
+    "media": []
+  },
+  {
+    "id": "armored",
+    "title": "Armored Brawl",
+    "short": "ARMORED BRAWL",
+    "studio": "BIGROCK",
+    "years": "Mar 2019 – Aug 2020",
+    "platform": "Multiplayer · up to 64 players",
+    "role": "Unity Developer & Technical Artist (R&D)",
+    "hero": false,
+    "motif": "tank",
+    "wallCaption": "BigRock film",
+    "palette": { "fog": "#101208", "wall": "#1c240c", "accent": "#d6ff4a", "ink": "#f4ffd4", "paper": "#e4ff9a" },
+    "bullets": [
+      "A multiplayer tank arena shooter, up to 64 players, built in 4 weeks.",
+      "C# gameplay and multiplayer, modular kit assets and integration of the final build."
+    ],
+    "links": [],
+    "media": [
+      { "kind": "vimeo", "poster": "assets/works/armored/vimeo-poster.webp", "src": "assets/works/armored/vimeo.webp", "alt": "Armored Brawl film poster", "label": "BigRock film", "vimeo": "389498587", "credit": "BigRock · Armored Brawl", "href": "https://vimeo.com/389498587", "hrefLabel": "Watch on Vimeo" }
+    ]
+  },
+  {
+    "id": "repair",
+    "title": "Repair deFence",
+    "short": "REPAIR DEFENCE",
+    "studio": "Global Game Jam 2020 Milan",
+    "years": "2020",
+    "platform": "Jam game",
+    "role": "AI behaviour, UI, VFX and integration",
+    "hero": false,
+    "motif": "fence",
+    "wallCaption": "Title card",
+    "palette": { "fog": "#141206", "wall": "#2a2208", "accent": "#ffe14a", "ink": "#fff8d8", "paper": "#fff0a0" },
+    "bullets": [
+      "Global Game Jam 2020 Milan – Best Game award.",
+      "AI behaviour, UI, VFX and integration."
+    ],
+    "links": [
+      { "label": "Global Game Jam page", "href": "https://globalgamejam.org/2020/games/repair-de-fence-7" }
+    ],
+    "media": []
+  },
+  {
+    "id": "caisteal",
+    "title": "Caisteal",
+    "short": "CAISTEAL",
+    "studio": "BIGROCK",
+    "years": "Aug 2018 – Feb 2019",
+    "platform": "VR",
+    "role": "Master in Virtual Reality · final project",
+    "hero": false,
+    "motif": "tower",
+    "wallCaption": "BigRock film",
+    "palette": { "fog": "#100e0c", "wall": "#2a221c", "accent": "#ff8a4a", "ink": "#fff0e6", "paper": "#ffd2b8" },
+    "bullets": [
+      "Six-month master in real-time and VR development at BIGROCK, Roncade.",
+      "Final project: Caisteal, a multiplayer VR strategy game."
+    ],
+    "links": [],
+    "media": [
+      { "kind": "vimeo", "poster": "assets/works/caisteal/vimeo-poster.webp", "src": "assets/works/caisteal/vimeo.webp", "alt": "Caisteal film poster", "label": "BigRock film", "vimeo": "318971206", "credit": "BigRock · Caisteal", "href": "https://vimeo.com/318971206", "hrefLabel": "Watch on Vimeo" }
+    ]
+  },
+  {
+    "id": "dolcevita",
+    "title": "Dolce Vita",
+    "short": "DOLCE VITA",
+    "studio": "BIGROCK",
+    "years": "Mar 2018 – Jul 2018",
+    "platform": "Short film",
+    "role": "Master in Computer Graphics · final project",
+    "hero": false,
+    "motif": "film",
+    "wallCaption": "BigRock film",
+    "palette": { "fog": "#160c12", "wall": "#30141c", "accent": "#ff8fb8", "ink": "#ffe8f0", "paper": "#ffd0e0" },
+    "bullets": [
+      "Six-month master covering the full CG production process at BIGROCK, Roncade.",
+      "Final project: Dolce Vita, a short film."
+    ],
+    "links": [],
+    "media": [
+      { "kind": "vimeo", "poster": "assets/works/dolcevita/vimeo-poster.webp", "src": "assets/works/dolcevita/vimeo.webp", "alt": "Dolce Vita film poster", "label": "BigRock film", "vimeo": "291894039", "credit": "BigRock · Dolce Vita", "href": "https://vimeo.com/291894039", "hrefLabel": "Watch on Vimeo" }
+    ]
+  }
+]

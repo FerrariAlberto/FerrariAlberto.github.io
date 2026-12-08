@@ -1,6 +1,5 @@
-# Alberto Ferrari: interactive museum CV
+# Alberto Ferrari
 
-A walkable, atmospheric 3D museum that is also my CV, built with three.js and live GLSL shaders.
-Plain-HTML CV: [cv.html](cv.html).
+A guided, mobile-first 3D tour of the work, built as static files: three.js, live GLSL, and a plain-HTML CV.
 
-Early vertical slice: the entrance/profile hall only. Work in progress.
+Open `index.html`. The plain CV is `cv.html`. The PDF is `Alberto_Ferrari_CV.pdf`. No build step.

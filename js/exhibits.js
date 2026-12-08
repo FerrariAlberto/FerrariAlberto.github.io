@@ -58,7 +58,7 @@ vec4 mainImage(vec2 uv, float t) {
     id: 'portal',
     no: '03',
     title: 'Lab Portal',
-    blurb: 'Polar-coordinate tunnel with a checker, the cheapest way to fake depth. It marks the door to the Shaders Lab.',
+    blurb: 'Polar-coordinate tunnel with a checker, the cheapest way to fake depth. A study in the Shaders Lab, not game footage.',
     src: `vec4 mainImage(vec2 uv, float t) {
   vec2 p = (uv - 0.5) * vec2(1.0, 1.55);
   float r = length(p) + 0.001;

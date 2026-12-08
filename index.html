@@ -4,94 +4,118 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#07090c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%2307090c%27/%3E%3Crect x=%274%27 y=%273%27 width=%278%27 height=%2710%27 fill=%27%23e8a35a%27/%3E%3C/svg%3E">
-<title>Alberto Ferrari · Lead Technical Artist · Interactive CV museum</title>
-<meta name="description" content="Alberto Ferrari, Lead Technical Artist. A walkable museum of live GLSL shaders. A plain-HTML CV is available.">
+<meta name="theme-color" content="#07060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%2307060a%27/%3E%3Crect x=%273%27 y=%273%27 width=%2710%27 height=%2710%27 fill=%27%23ffb15a%27/%3E%3C/svg%3E">
+<title>Alberto Ferrari · Lead Technical Artist</title>
+<meta name="description" content="Alberto Ferrari, Lead Technical Artist. A guided 3D tour of the work: shaders, pipelines and a plain-HTML CV.">
 <style>
-  :root { --bg:#07090c; --ink:#f2ecdc; --dim:#aab3b6; --gold:#d9c9a3; --amber:#e8a35a; --teal:#7fd6c8; }
+  :root { --bg:#07060a; --ink:#f4efe4; --dim:#b7b0a4; --gold:#ffb15a; --line:#f4efe433; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden; overscroll-behavior:none;
-    font:16px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+    font:16px/1.45 Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif; }
   #scene { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; }
-  a { color:var(--teal); }
-  .mono, .kicker, #hud, #hint, #debug, button, .src-l, #status, textarea { font-family: ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
-  /* start screen */
-  #start { position:fixed; inset:0; z-index:20; display:flex; flex-direction:column; justify-content:center; padding:28px;
-    background: radial-gradient(120% 90% at 50% 0%, #1b1410 0%, #07090c 62%); }
-  #start h1 { font-size: clamp(2.2rem, 9vw, 3.6rem); line-height:1.05; margin:0 0 6px; font-weight:700; }
-  #start .role { color:var(--amber); font-style:italic; font-size:1.25rem; margin:0 0 26px; }
-  #start p.lede { color:var(--dim); max-width:34rem; margin:0 0 28px; }
-  #enter { font-size:1.05rem; padding:16px 22px; border:1px solid var(--gold); background:transparent; color:var(--ink);
-    letter-spacing:.08em; text-transform:uppercase; border-radius:2px; min-height:52px; max-width:22rem; }
-  #enter:active { background:#d9c9a322; }
-  #start .alt { margin-top:22px; font-size:.95rem; }
-  #start .alt a { margin-right:18px; display:inline-block; padding:6px 0; }
-  #nogl { color:var(--amber); margin-top:18px; }
-  /* HUD */
-  #hud { position:fixed; z-index:10; left:0; right:0; top:0; display:none; justify-content:space-between; align-items:center;
-    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
-    font-size:12px; letter-spacing:.06em; pointer-events:none; text-shadow:0 1px 6px #000; }
-  .playing #hud { display:flex; }
-  #hud a { pointer-events:auto; color:var(--ink); border:1px solid #d9c9a388; background:#07090ccc; padding:9px 12px; text-decoration:none; border-radius:2px; min-height:38px; display:inline-flex; align-items:center; }
-  #joy { position:fixed; z-index:10; left:max(18px, env(safe-area-inset-left)); bottom:max(26px, env(safe-area-inset-bottom)); width:132px; height:132px; border-radius:50%;
-    border:1px solid #d9c9a355; background:radial-gradient(circle,#ffffff0d,#ffffff03); touch-action:none; display:none; }
-  .playing #joy { display:block; }
-  .panel-open #joy { display:none; }
-  @media (hover:hover) and (pointer:fine) { #joy { opacity:.35; } }
-  #knob { position:absolute; left:50%; top:50%; width:58px; height:58px; border-radius:50%; background:#d9c9a333; border:1px solid #d9c9a3aa; transform:translate(-50%,-50%); pointer-events:none; }
-  #hint { position:fixed; z-index:10; left:50%; transform:translateX(-50%); bottom:calc(max(26px, env(safe-area-inset-bottom)) + 150px); width:min(92vw, 420px);
-    text-align:center; font-size:12px; line-height:1.6; background:#07090ccc; border:1px solid #d9c9a355; padding:10px 14px; pointer-events:none; }
-  @media (hover:hover) and (pointer:fine) { #hint { bottom:40px; } }
-  #debug { position:fixed; z-index:30; right:8px; bottom:8px; font-size:11px; background:#000a; padding:4px 8px; }
-  /* panel */
-  #panel { position:fixed; z-index:25; left:0; right:0; bottom:0; max-height:78dvh; overflow:auto; background:#0b0e12fa; border-top:1px solid var(--gold);
-    padding:18px max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); -webkit-overflow-scrolling:touch; }
-  @media (min-width:760px) { #panel { left:auto; right:24px; bottom:24px; width:460px; border:1px solid var(--gold); max-height:80dvh; } }
-  #panel h2 { margin:2px 0 4px; font-size:1.7rem; line-height:1.15; }
-  #panel .role { color:var(--amber); font-style:italic; margin:0 0 12px; }
-  #panel p { margin:0 0 12px; }
-  .kicker { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 4px !important; }
-  #close { position:absolute; right:10px; top:10px; width:44px; height:44px; font-size:22px; background:transparent; color:var(--ink); border:1px solid #d9c9a355; border-radius:2px; }
-  .links { display:flex; gap:12px; flex-wrap:wrap; }
-  .links a, .links button { font-size:13px; padding:11px 14px; border:1px solid #7fd6c866; color:var(--teal); text-decoration:none; background:transparent; min-height:44px; border-radius:2px; display:inline-flex; align-items:center; }
-  .src-l { display:block; font-size:11px; color:var(--dim); margin:6px 0; }
-  #panel.tall { max-height:56dvh; } #panel.tall textarea { height:min(20dvh, 200px); }
-  textarea { width:100%; height:min(36dvh, 280px); background:#050709; color:#cfe9e4; border:1px solid #d9c9a355; padding:10px; font-size:12px; line-height:1.45; tab-size:2; white-space:pre; overflow:auto; border-radius:2px; }
-  #status { font-size:12px; min-height:1.4em; white-space:pre-wrap; margin:6px 0 10px !important; }
-  #status.ok { color:var(--teal); } #status.err { color:#ff8a7a; }
+  button, a { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--gold); }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:8px; top:8px; z-index:80; background:#000; padding:8px; }
+  #start { position:fixed; inset:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-end; padding:28px 22px max(28px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(90% 60% at 70% 0%, #ff6a1e55, transparent 55%),
+      radial-gradient(80% 70% at 0% 100%, #6dffb033, transparent 50%),
+      #07060a; }
+  #start .kicker { letter-spacing:.22em; font-size:12px; margin:0 0 14px; color:var(--gold); }
+  #start h1 { font-size:clamp(3.4rem, 16vw, 7rem); line-height:.84; letter-spacing:-.03em; margin:0; font-weight:700; }
+  #start .role { font-style:italic; font-size:1.35rem; margin:16px 0 22px; color:#ffd7b0; }
+  #enter { align-self:flex-start; font-size:1rem; letter-spacing:.14em; text-transform:uppercase; padding:16px 28px; min-height:52px;
+    border:1px solid var(--ink); background:var(--ink); color:#140c08; border-radius:0; }
+  #enter:active { background:var(--gold); }
+  #start .alt { margin:18px 0 0; font-size:.95rem; }
+  #start .alt a { margin-right:16px; display:inline-block; padding:6px 0; }
+  #nogl { color:#ffb15a; }
+  #hud { position:fixed; z-index:12; left:0; right:0; bottom:0; display:none; gap:8px; align-items:stretch;
+    padding:8px 10px max(10px, env(safe-area-inset-bottom));
+    background:linear-gradient(#07060a00, #07060ae6 28%, #07060af2);
+    pointer-events:none; }
+  body.playing #hud { display:flex; }
+  body.overlay #hud { visibility:hidden; }
+  #prev, #next { pointer-events:auto; width:52px; height:52px; flex:0 0 auto; align-self:center; border:1px solid var(--line); background:#07060acc; color:var(--ink); font-size:28px; line-height:1; }
+  #hud-mid { pointer-events:none; flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  #room { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); }
+  #stopname { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #dots { pointer-events:auto; display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  #dots button { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:#f4efe455; }
+  #dots button.on { background:var(--gold); transform:scale(1.35); }
+  #mapbtn { pointer-events:auto; align-self:center; min-height:44px; padding:0 12px; border:1px solid var(--line); background:#07060acc; letter-spacing:.14em; text-transform:uppercase; font-size:12px; }
+  #hint { position:fixed; z-index:11; left:50%; transform:translateX(-50%); bottom:108px; width:min(92vw, 420px); text-align:center;
+    font-size:12px; letter-spacing:.04em; background:#07060acc; border:1px solid var(--line); padding:8px 12px; pointer-events:none; }
+  #debug { position:fixed; z-index:30; left:8px; top:8px; font-size:11px; background:#000c; padding:4px 6px; }
+  #panel, #map { position:fixed; z-index:25; left:0; right:0; bottom:0; top:auto; max-height:86dvh; overflow:auto; background:#100c0af7; color:var(--ink);
+    border-top:1px solid var(--gold); padding:18px 18px max(22px, env(safe-area-inset-bottom));
+    transform:translateY(110%); transition:transform .45s cubic-bezier(.2,.7,.2,1); -webkit-overflow-scrolling:touch; }
+  #map { top:0; max-height:none; height:100%; background:#07060af6; transform:translateY(8%); opacity:0; pointer-events:none; transition:transform .35s ease, opacity .35s ease; }
+  #panel.open { transform:translateY(0); }
+  #map.open { transform:none; opacity:1; pointer-events:auto; }
+  #panel h2, #map h2 { font-size:1.7rem; line-height:1.05; margin:0 0 6px; }
+  #panel .role, #map .role { color:#ffb15a; font-style:italic; margin:0 0 8px; }
+  #panel .meta, .kicker { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 8px; }
+  #panel p, #panel li { margin:0 0 8px; }
+  #panel ul { padding-left:1.1em; }
+  #close, #mapclose { position:absolute; right:10px; top:10px; width:44px; height:44px; font-size:26px; background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .links { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .links a, .links button, .gbtn { font-size:13px; padding:10px 12px; border:1px solid #ffb15a88; color:var(--gold); text-decoration:none; background:transparent; min-height:44px; display:inline-flex; align-items:center; }
+  .stage { position:relative; background:#050403; border:1px solid var(--line); min-height:180px; display:flex; align-items:center; justify-content:center; margin:8px 0; }
+  .stage img, .stage iframe { width:100%; max-height:42dvh; object-fit:contain; background:#050403; border:0; aspect-ratio:16/9; }
+  .stage iframe { height:42dvh; }
+  .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:#07060acc; border:1px solid var(--ink); color:var(--ink); padding:12px 16px; letter-spacing:.08em; min-height:48px; }
+  .credit { font-size:12px; color:var(--dim); margin:4px 0 8px; }
+  .gcount { font-size:12px; letter-spacing:.08em; color:var(--dim); }
+  .src-l { display:block; font-size:11px; color:var(--dim); margin:8px 0 4px; font-family:ui-monospace, Menlo, Consolas, monospace; }
+  textarea { width:100%; height:min(32dvh, 240px); background:#050403; color:#d9fff4; border:1px solid var(--line); padding:10px; font:12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+  #status { font-size:12px; min-height:1.2em; white-space:pre-wrap; font-family:ui-monospace, Menlo, Consolas, monospace; }
+  #status.ok { color:#7dffe0; } #status.err { color:#ff8a7a; }
+  #map ol { list-style:none; padding:0; margin:8px 0 22px; }
+  #map h3 { margin:18px 0 6px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  #map button.jump { display:block; width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid #f4efe422; color:var(--ink); padding:12px 0; font-size:1.25rem; }
+  #map button.jump.on { color:var(--gold); }
   [hidden] { display:none !important; }
-  .skip { position:absolute; left:-999px; } .skip:focus { left:8px; top:8px; z-index:50; background:#000; padding:8px; }
 </style>
 </head>
 <body>
 <a class="skip" href="cv.html">Skip to the plain-HTML CV</a>
-<canvas id="scene" aria-label="3D museum: use the on-screen joystick, WASD, or tap to walk. A plain-text CV is available at cv.html" tabindex="-1"></canvas>
-
-<header id="hud">
-  <span>ALBERTO FERRARI · MUSEUM (PROTOTYPE)</span>
-  <a href="cv.html">Plain CV</a>
-  <a href="./Alberto_Ferrari_CV.pdf" download>PDF</a>
-</header>
-<div id="joy" aria-hidden="true"><div id="knob"></div></div>
-<div id="hint" hidden>Left thumb: walk · Drag: look · Tap floor to walk · Tap an exhibit or plaque to open it<br><span class="mono">Desktop: WASD / arrows, drag to look, click</span></div>
+<canvas id="scene" aria-label="Guided 3D tour of Alberto Ferrari's work. Swipe between stops, drag to look, tap a frame to read it." tabindex="-1"></canvas>
+<div id="hint" hidden>Swipe for the next stop · Drag to look around · Tap a frame</div>
 <div id="debug" hidden></div>
-
-<section id="panel" role="dialog" aria-modal="false" aria-label="Exhibit details" hidden>
+<footer id="hud">
+  <button id="prev" type="button" aria-label="Previous stop">‹</button>
+  <div id="hud-mid">
+    <div id="room"></div>
+    <div id="stopname"></div>
+    <div id="dots" role="tablist" aria-label="Tour progress"></div>
+  </div>
+  <button id="mapbtn" type="button">Map</button>
+  <button id="next" type="button" aria-label="Next stop">›</button>
+</footer>
+<section id="panel" role="dialog" aria-modal="false" aria-label="Details" aria-hidden="true">
   <button id="close" type="button" aria-label="Close">×</button>
   <div id="pbody"></div>
 </section>
-
+<aside id="map" aria-label="Map" aria-hidden="true">
+  <button id="mapclose" type="button" aria-label="Close map">×</button>
+  <p class="kicker">Tour map</p>
+  <h2>Rooms</h2>
+  <div id="maplist"></div>
+  <p class="links"><a href="cv.html">Plain CV</a> <a href="./Alberto_Ferrari_CV.pdf" download>Download PDF</a> <a href="https://www.linkedin.com/in/alberto-ferrari-vr/" rel="noopener">LinkedIn</a></p>
+</aside>
 <main id="start">
-  <h1>Alberto<br>Ferrari</h1>
+  <p class="kicker">Guided tour · not a free walk</p>
+  <h1>ALBERTO<br>FERRARI</h1>
   <p class="role">Lead Technical Artist</p>
-  <p class="lede">A small museum of live shaders, and my CV hung on its walls. Walk in, or skip straight to the plain text.</p>
-  <button id="enter" type="button">Enter the museum</button>
-  <p class="alt"><a href="cv.html">Read the plain-HTML CV</a> <a href="./Alberto_Ferrari_CV.pdf" download>Download PDF</a> <a href="https://www.linkedin.com/in/alberto-ferrari-vr/" rel="noopener">LinkedIn</a></p>
-  <p id="nogl" hidden>Your browser could not start WebGL. The plain-HTML CV has everything: <a href="cv.html">cv.html</a> · <a href="./Alberto_Ferrari_CV.pdf" download>Download PDF</a>.</p>
-  <noscript><p>This museum needs JavaScript. The plain-HTML CV works without it: <a href="cv.html">cv.html</a>.</p></noscript>
+  <button id="enter" type="button">Begin the tour</button>
+  <p class="alt"><a href="cv.html">Plain CV</a> <a href="./Alberto_Ferrari_CV.pdf" download>Download PDF</a> <a href="https://www.linkedin.com/in/alberto-ferrari-vr/" rel="noopener">LinkedIn</a></p>
+  <p id="nogl" hidden>Your browser could not start WebGL. The plain CV is here: <a href="cv.html">cv.html</a> · <a href="./Alberto_Ferrari_CV.pdf" download>PDF</a>.</p>
+  <noscript><p>This tour needs JavaScript. The plain CV works without it: <a href="cv.html">cv.html</a>.</p></noscript>
 </main>
-
 <script type="module" src="./js/main.js"></script>
 </body>
 </html>
